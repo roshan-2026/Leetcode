@@ -1,15 +1,25 @@
 name: Sync LeetCode
 
 on:
-  workflow_dispatch: # Allows manual runs from the Actions tab
+  workflow_dispatch:
   schedule:
-    - cron: '0 0 * * *' # Runs daily at midnight UTC
+    - cron: '0 * * * *' # Every 30 minutes (change to '*/15 * * * *' or '0 * * * *' for hourly)
+
+concurrency:
+  group: sync-leetcode
+  cancel-in-progress: true
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Sync LeetCode Submissions
         uses: joshcai/leetcode-sync@v1.7
         with:
